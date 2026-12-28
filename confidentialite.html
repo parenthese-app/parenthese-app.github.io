@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politique de confidentialité — Parenthèse</title>
+<link rel="canonical" href="https://parenthese-app.github.io/confidentialite.html">
+<meta name="theme-color" content="#1F1810">
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:"Playfair Display";src:url(playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--fond:#F6F1E7;--encre:#1F1810;--texte:#463c30;--doux:#6B5D47;--or:#8F6B2E;--dore:#E3C487;--trait:#d9ccb3;--serif:"Playfair Display",Georgia,serif;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--encre)}
+body{background:var(--fond);color:var(--texte);font:17px/1.62 var(--sys);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.large{max-width:760px;margin:0 auto;padding-left:24px;padding-right:24px}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+a{color:var(--or);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.haut{position:relative;isolation:isolate;overflow:hidden;background:var(--encre);color:#fff}
+.haut>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.haut::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(24,16,12,.62),rgba(24,16,12,.6) 50%,rgba(24,16,12,.86))}
+.marque{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;color:#fff;text-decoration:none;font:600 19px/1 var(--serif)}
+.marque img{width:34px;height:34px;border-radius:8px}
+h1{margin-top:64px;font-size:clamp(38px,10.4vw,60px);line-height:1.06}
+.tag{max-width:33em;margin-top:18px;color:#F3EADA}
+.date{margin-top:14px;font-size:15px;color:var(--dore)}
+.onglets{display:flex;gap:26px;margin-top:38px}
+.onglets a{display:flex;align-items:center;min-height:50px;padding-top:3px;border-bottom:3px solid transparent;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.onglets a[aria-current]{color:var(--dore);border-color:var(--dore)}
+.haut a:focus-visible,footer a:focus-visible{outline-color:var(--dore)}
+main{padding-top:14px;padding-bottom:64px}
+section{padding:38px 0;border-top:1px solid var(--trait)}
+section:first-child{border-top:0}
+h2{color:var(--encre);font-size:28px;line-height:1.18}
+h2 .n{display:block;margin-bottom:6px;color:var(--or);font-size:24px;font-weight:500;line-height:1.2}
+section p{margin-top:14px}
+strong{color:var(--encre);font-weight:650}
+ul{list-style:none;margin-top:16px}
+li{position:relative;padding:11px 0 11px 22px}
+li+li{border-top:1px solid #e8dec9}
+li::before{content:"";position:absolute;left:0;top:23px;width:10px;height:2px;background:var(--or)}
+.note{font-size:15px;color:var(--doux)}
+footer{background:var(--encre);color:#F3EADA;font-size:15px;padding:26px 0 calc(34px + env(safe-area-inset-bottom))}
+footer a{display:flex;align-items:center;min-height:46px;color:#F3EADA}
+footer p{margin-top:12px;color:#cdbfa8}
+@media(min-width:760px){
+body{font-size:18px}
+.marque{margin-top:26px;font-size:22px}
+h1{margin-top:96px}
+section{display:grid;grid-template-columns:64px 1fr;padding:46px 0}
+h2{grid-column:1/-1;display:grid;grid-template-columns:64px 1fr;align-items:baseline;font-size:32px}
+h2 .n{margin:0;font-size:30px}
+section>:not(h2){grid-column:2}
+footer .liens{display:flex;gap:30px}
+}
+</style>
+</head>
+<body>
+<header class="haut">
+<img src="fond-sommets.webp" alt="" width="900" height="1667">
+<div class="large">
+<a class="marque" href="https://parenthese-app.github.io/"><img src="logo.webp" alt="" width="34" height="34">Parenthèse</a>
+<h1>Politique de confidentialité</h1>
+<p class="tag">Parenthèse est une application de citations et de bien-être personnel. Nous limitons la collecte au strict nécessaire et protégeons vos données.</p>
+<p class="date">Dernière mise à jour : décembre 2026</p>
+<nav class="onglets" aria-label="Documents"><a href="confidentialite.html" aria-current="page">Confidentialité</a><a href="conditions.html">Conditions</a></nav>
+</div>
+</header>
+<main class="large">
+<section>
+<h2><span class="n">1</span> Données stockées localement</h2>
+<p>La majorité de vos données restent <strong>uniquement sur votre appareil</strong> et ne sont transmises à personne :</p>
+<ul>
+  <li>Votre prénom (optionnel, saisi volontairement)</li>
+  <li>Vos favoris et votre journal de réflexions</li>
+  <li>Vos préférences de thème, couleur et notifications</li>
+  <li>Votre progression dans les défis 30 jours</li>
+  <li>Votre historique de citations lues</li>
+</ul>
+</section>
+<section>
+<h2><span class="n">2</span> Mesure d'audience (analytics)</h2>
+<p>Pour comprendre comment l'application est utilisée et l'améliorer, nous utilisons <strong>PostHog</strong> (hébergé dans l'Union européenne). Sont collectés : des événements d'utilisation (écrans consultés, actions effectuées), les réponses fournies pendant l'introduction — y compris le texte que vous saisissez volontairement dans le champ « objectifs » —, un identifiant d'installation anonyme, le type d'appareil et la version de l'application. Finalité : statistiques et amélioration du produit. Politique : <a href="https://posthog.com/privacy">posthog.com/privacy</a>.</p>
+</section>
+<section>
+<h2><span class="n">3</span> Publicité et mesure de campagnes</h2>
+<p>Pour mesurer l'efficacité de nos publicités, nous utilisons le <strong>SDK TikTok for Business</strong>. <strong>Sur iOS, ce suivi n'a lieu que si vous y consentez</strong> via la demande « App Tracking Transparency ». Si vous l'acceptez, l'identifiant publicitaire (IDFA) et certains événements de conversion (par exemple le début d'un essai ou un abonnement) sont transmis à TikTok à des fins d'attribution. <strong>Si vous refusez, aucune donnée n'est partagée à des fins publicitaires via cet identifiant.</strong> Politique : <a href="https://www.tiktok.com/legal/privacy-policy">tiktok.com/legal/privacy-policy</a>.</p>
+<p>Nous utilisons aussi le <strong>SDK Meta</strong> (Facebook et Instagram) pour mesurer nos publicités. Meta reçoit l'installation et l'ouverture de l'application, un identifiant d'installation anonyme, ainsi que le début d'un essai ou d'un abonnement, transmis par RevenueCat. <strong>Sur iOS, l'identifiant publicitaire (IDFA) n'est transmis que si vous y consentez</strong> via la même demande ; si vous refusez, ces événements restent transmis sans cet identifiant. Sur Android, l'identifiant publicitaire de l'appareil peut être utilisé ; vous pouvez le supprimer dans les paramètres de votre téléphone. Politique : <a href="https://www.facebook.com/privacy/policy/">facebook.com/privacy/policy</a>.</p>
+</section>
+<section>
+<h2><span class="n">4</span> Achats (Parenthèse Infinie)</h2>
+<p>Les abonnements et achats sont gérés via l'App Store d'Apple ou Google Play, et <strong>RevenueCat</strong>. Parenthèse ne stocke ni ne traite directement vos informations de paiement. RevenueCat traite des identifiants anonymisés pour gérer les abonnements — <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
+</section>
+<section>
+<h2><span class="n">5</span> Notifications &amp; Widget</h2>
+<p>Les notifications sont planifiées localement par votre appareil (Expo Notifications) ; aucun serveur tiers n'en reçoit le contenu. Le widget lit la citation du jour depuis un stockage local partagé (App Group) entre l'app et l'extension, sans transmission extérieure.</p>
+</section>
+<section>
+<h2><span class="n">6</span> Partage de données</h2>
+<p>Nous ne <strong>vendons</strong> ni ne <strong>louons</strong> jamais vos données. Elles ne sont partagées qu'avec les prestataires décrits ci-dessus (PostHog, TikTok, Meta, RevenueCat, Apple, Google), uniquement pour les finalités indiquées.</p>
+</section>
+<section>
+<h2><span class="n">7</span> Vos droits (RGPD)</h2>
+<p>Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition. Vous pouvez retirer votre consentement au suivi publicitaire à tout moment dans <em>Réglages &gt; Confidentialité &amp; Sécurité &gt; Suivi</em> sur iPhone, ou dans les paramètres de confidentialité (rubrique Annonces) sur Android, et effacer toutes vos données locales via « Réinitialiser l'app » dans les réglages ou en désinstallant l'application.</p>
+</section>
+<section>
+<h2><span class="n">8</span> Conservation</h2>
+<p>Les données locales sont conservées tant que l'app est installée ; les données de mesure suivent les politiques des prestataires, puis sont supprimées ou anonymisées.</p>
+</section>
+<section>
+<h2><span class="n">9</span> Contact</h2>
+<p>Pour toute question ou pour exercer vos droits : <a href="mailto:parentheseapp@gmail.com"><strong>parentheseapp@gmail.com</strong></a></p>
+</section>
+</main>
+<footer><div class="large">
+<div class="liens"><a href="confidentialite.html">Politique de confidentialité</a><a href="conditions.html">Conditions d'utilisation et de vente</a></div>
+<p>© 2026 Parenthèse. Tous droits réservés.</p>
+</div></footer>
+</body>
+</html>

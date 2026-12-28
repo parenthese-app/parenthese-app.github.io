@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Application de citations et affirmations sur écran verrouillé, en français | Parenthèse</title>
+<meta name="description" content="Parenthèse est une application en français qui affiche des citations de motivation, de confiance en soi et des affirmations positives sur l'écran verrouillé de l'iPhone. Aussi sur Android.">
+<link rel="canonical" href="https://parenthese-app.github.io/">
+<meta name="theme-color" content="#1F1810">
+<link rel="preload" as="font" type="font/woff2" href="playfair.woff2" crossorigin>
+<link rel="preload" as="image" href="fond-aube.webp" fetchpriority="high">
+<link rel="icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Parenthèse : des citations et affirmations sur ton écran verrouillé">
+<meta property="og:description" content="Motivation, confiance en soi, affirmations positives. En français, sur iPhone et Android.">
+<meta property="og:url" content="https://parenthese-app.github.io/">
+<meta property="og:image" content="https://parenthese-app.github.io/verrouille.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Parenthèse - Citations du jour","alternateName":"Parenthèse","operatingSystem":"iOS 15.1 ou plus, Android","applicationCategory":"LifestyleApplication","inLanguage":["fr","en"],"description":"Application de citations et d'affirmations positives en français, avec un widget pour l'écran verrouillé de l'iPhone.","url":"https://parenthese-app.github.io/","installUrl":"https://apps.apple.com/fr/app/id6761851376","sameAs":["https://apps.apple.com/fr/app/id6761851376","https://play.google.com/store/apps/details?id=com.parenthese.app"],"featureList":["Widget de citations pour l'écran verrouillé de l'iPhone","Widget pour l'écran d'accueil sur iPhone et Android","De 1 à 10 citations par jour en notification, aux heures choisies","Des milliers de citations en français","Thèmes : motivation, confiance en soi, amour, stress, rupture, gratitude","Favoris, historique et citations personnelles"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle application affiche une citation sur l'écran verrouillé de l'iPhone ?","acceptedAnswer":{"@type":"Answer","text":"Parenthèse - Citations du jour affiche une citation en français sur l'écran verrouillé de l'iPhone, grâce à un widget placé sous l'heure. La citation change au fil de la journée et suit les thèmes choisis."}},{"@type":"Question","name":"Existe-t-il une application d'affirmations positives en français ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Parenthèse propose des affirmations positives en français, et aussi des citations d'auteurs comme Marc Aurèle, Sénèque ou Nietzsche."}},{"@type":"Question","name":"L'application existe-t-elle sur Android ?","acceptedAnswer":{"@type":"Answer","text":"Oui, sur le Google Play Store. Sur Android, le widget se place sur l'écran d'accueil, et les citations arrivent aussi en notification."}},{"@type":"Question","name":"Combien de citations peut-on recevoir par jour ?","acceptedAnswer":{"@type":"Answer","text":"De 1 à 10 par jour, entre l'heure de début et l'heure de fin choisies dans l'application."}}]}]}
+</script>
+<style>
+@font-face{font-family:"Playfair Display";src:url(playfair.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--fond:#F6F1E7;--sable:#EBE1CF;--encre:#1F1810;--texte:#463c30;--doux:#6B5D47;--or:#8F6B2E;--dore:#E3C487;--trait:#d9ccb3;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;--marge:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fond);color:var(--texte);font:17px/1.6 var(--sys);-webkit-font-smoothing:antialiased}
+img{display:block}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;letter-spacing:-.012em}
+h2{font-size:clamp(33px,8.6vw,52px);line-height:1.1;color:var(--encre)}
+a:focus-visible,summary:focus-visible,button:focus-visible,.piste:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.nuit a:focus-visible,.nuit button:focus-visible,.nuit .piste:focus-visible{outline-color:var(--dore)}
+.nuit .piste:focus-visible{outline-offset:-3px}
+.large{max-width:1120px;margin:0 auto;padding-left:var(--marge);padding-right:var(--marge)}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.boutons a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:14px;background:var(--encre);color:#fff;text-decoration:none;font-weight:600}
+.nuit .boutons a{background:var(--fond);color:var(--encre)}
+@media(hover:hover){.boutons a:hover{background:#3a2f22}.nuit .boutons a:hover{background:#fff}}
+
+/* Ouverture : une journée sur l'écran verrouillé */
+.ouverture{position:relative;isolation:isolate;overflow:hidden;background:var(--encre);color:#fff;height:calc(100svh - 70px - env(safe-area-inset-bottom));min-height:560px;max-height:900px}
+.fonds,.fonds img{position:absolute;inset:0;width:100%;height:100%}
+.fonds img,.ecran>img{object-fit:cover;opacity:0;transition:opacity .45s ease}
+.fonds img.on,.ecran>img.on{opacity:1}
+.fonds{z-index:-1}
+.fonds::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(24,16,8,.66),rgba(24,16,8,.5) 45%,rgba(24,16,8,.3))}
+.scene-hero{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.marque{display:flex;align-items:center;gap:10px;align-self:flex-start;padding:16px 0 14px;font:600 19px/1 var(--serif)}
+.marque img{width:34px;height:34px;border-radius:8px}
+h1{font-size:clamp(29px,8.3vw,36px);line-height:1.1;text-shadow:0 1px 24px rgba(20,12,4,.45)}
+.tel{position:relative;flex:none;width:min(80vw,330px);padding:9px;border-radius:52px;background:#0b0a09;box-shadow:0 0 0 2px #8d867c,0 26px 60px rgba(20,12,4,.45)}
+.ecran{position:relative;overflow:hidden;border-radius:43px;container-type:inline-size;background:#14100b;color:#fff}
+.vivant{margin-top:22px}
+.vivant .ecran{aspect-ratio:9/19}
+.ecran>img{position:absolute;inset:0;width:100%;height:100%}
+.ecran>img:last-of-type{z-index:0}
+.ecran::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,10,4,.46),rgba(16,10,4,.6) 26%,rgba(16,10,4,.6) 37%,rgba(16,10,4,0) 56%)}
+.ilot{position:absolute;z-index:2;top:3.4cqw;left:50%;width:28cqw;height:8.200cqw;margin-left:-14cqw;border-radius:9cqw;background:#000}
+.reseau{position:absolute;z-index:2;top:5.200cqw;right:7cqw;width:20cqw}
+.reseau svg{display:block;width:100%}
+.moment{position:absolute;z-index:2;inset:0;padding:17cqw 7.500cqw 0;text-align:center;font-family:var(--sys);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.moment.on{opacity:1;visibility:visible;transition:opacity .25s .15s,visibility 0s .15s}
+.moment .jour{font-size:5.800cqw;font-weight:500;line-height:1.2}
+.moment .heure{font-size:27cqw;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.moment .cit{display:block;width:74%;margin-top:4cqw;text-align:left;font-size:max(5.400cqw,14px);line-height:1.24;font-weight:650;text-wrap:pretty}
+.moment .aut{display:block;margin-top:1.200cqw;text-align:left;font-size:max(4.100cqw,12px);line-height:1.3}
+.heures{position:absolute;z-index:3;left:0;right:0;bottom:0;display:none;justify-content:center;padding:44px 12px 8px;background:linear-gradient(transparent,rgba(18,11,5,.88) 55%)}
+.js .heures{display:flex}
+.heures button{flex:0 1 84px;min-height:46px;border:0;background:none;color:#fff;font:600 15px/1 var(--sys);cursor:pointer;opacity:.86}
+.heures button span{display:inline-block;padding:8px 2px;border-bottom:2px solid transparent}
+.heures button[aria-pressed=true]{opacity:1;color:var(--dore)}
+.heures button[aria-pressed=true] span{border-color:var(--dore)}
+.ouverture .boutons,.surandroid{display:none}
+.android .surandroid{display:block;position:absolute;z-index:3;left:0;right:0;bottom:8px;text-align:center;font-size:14px;line-height:20px}
+.android .heures{padding-bottom:30px}
+
+/* Ce que fait l'application */
+.intro{padding-top:68px;padding-bottom:72px}
+.intro h2{font-size:25px;color:var(--or)}
+.grand{font:600 clamp(43px,12vw,68px)/1.04 var(--serif);letter-spacing:-.02em;color:var(--encre);margin:14px 0 30px;text-wrap:balance}
+.intro p+p{margin-top:16px}
+.intro .note{margin-top:28px;padding-top:20px;border-top:1px solid var(--trait);color:var(--doux);font-size:16px}
+.note strong{display:block;font:600 30px/1.3 var(--serif);color:var(--encre)}
+
+/* Fonds à faire défiler */
+.nuit{background:var(--encre);color:#F3EADA}
+.nuit h2{color:#fff}
+.sujets{padding-top:68px}
+.sujets .tete p{margin-top:16px;max-width:34em}
+.piste{display:flex;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.piste::-webkit-scrollbar{display:none}
+.carte{position:relative;isolation:isolate;flex:0 0 89vw;max-width:440px;height:min(138vw,600px);scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:26px 24px 30px}
+.carte img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.carte::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(16,11,5,.7),rgba(16,11,5,.12) 34%,rgba(16,11,5,.62) 66%,rgba(16,11,5,.78))}
+.carte h3{font:600 17px/1.3 var(--sys);color:#fff}
+.carte blockquote{font:500 clamp(34px,9.600vw,42px)/1.12 var(--serif);letter-spacing:-.012em;color:#fff;text-wrap:balance;text-shadow:0 1px 22px rgba(10,6,2,.5)}
+.carte cite{display:block;margin-top:16px;font:500 16px/1.4 var(--sys);letter-spacing:0;color:#fff}
+.sujets .suite{padding-top:26px;padding-bottom:72px}
+.fleches{display:none;gap:10px}
+.js .fleches{display:flex}
+.fleches button{width:52px;height:48px;border:1px solid #6d5f4c;border-radius:14px;background:none;color:#fff;cursor:pointer}
+.fleches button:disabled{opacity:.35;cursor:default}
+.fleches svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+.themes{list-style:none;margin-top:26px;font:400 22px/1.55 var(--serif);color:#F3EADA}
+.themes li{display:inline}
+.themes li:not(:last-child)::after{content:", "}
+.themes li:last-child::after{content:"."}
+
+/* Dans l'application */
+.dedans{padding-top:72px}
+.dedans .texte p{margin-top:16px}
+.coupe{overflow:hidden;display:flex;justify-content:center;padding:36px 20px 0}
+.coupe .ecran img{position:static;opacity:1;width:100%;height:auto}
+.coupe .ecran::after{display:none}
+.coupe .tel{margin-bottom:-96px;box-shadow:0 0 0 2px #8d867c}
+.dedans .coupe{height:440px}
+.carnet{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center;padding-top:44px;padding-bottom:64px}
+.carnet .phrase{font:500 23px/1.25 var(--serif);color:var(--encre)}.carnet .notif{grid-column:1/-1}
+.carnet img{width:150px;height:auto;margin-left:-16px}
+.dedans-bas{border-top:1px solid var(--trait)}
+
+/* Note et avis */
+.etoiles{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:15.5px;line-height:1.3;text-shadow:0 1px 14px rgba(20,12,4,.6)}
+.etoiles b{font-weight:650}
+.et{font-size:18px;letter-spacing:1.5px;line-height:1;background:linear-gradient(90deg,#F2CE84 93%,rgba(255,255,255,.4) 93%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.avis{padding-top:72px;padding-bottom:72px;border-top:1px solid var(--trait)}
+.avis blockquote{padding:26px 0;border-bottom:1px solid var(--trait);font:500 23px/1.34 var(--serif);color:var(--encre);text-wrap:pretty}
+.avis .un{padding:30px 0 34px;font-size:clamp(32px,8.800vw,46px);line-height:1.16;letter-spacing:-.012em}
+.avis cite{display:block;margin-top:14px;font:600 16px/1.4 var(--sys);letter-spacing:0;color:var(--or)}
+.avis .source{margin-top:20px;font-size:15px;color:var(--doux)}
+
+/* Mouvement : uniquement avec JavaScript, jamais si l'appareil demande moins d'animations */
+.mot{opacity:var(--o,1)}
+.anime .leve{opacity:0;transform:translateY(34px)}
+.anime .leve.vu{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.anime .carte{--z:0px}
+.anime .carte img{inset:0 auto 0 -12%;width:124%;max-width:none;transform:translate3d(var(--z),0,0)}
+.anime .coupe .tel{transform:translate3d(0,var(--y,0px),0)}
+.anime .fin>img{transform:scale(var(--s,1));transform-origin:50% 40%}
+
+/* Installer le widget */
+.pose{background:var(--sable);padding-top:72px}
+.pose ol{list-style:none;counter-reset:e;margin-top:26px}
+.pose li{counter-increment:e;position:relative;padding:17px 0 17px 58px;border-top:1px solid #d3c4a7;color:var(--encre)}
+.pose li::before{content:counter(e);position:absolute;left:2px;top:7px;font:500 36px/1.200 var(--serif);color:var(--or)}
+.pose .android{padding:18px 0 0;border-top:1px solid #d3c4a7;font-size:16px}
+.pose .coupe{height:390px}
+
+/* Questions */
+.questions{padding-top:72px;padding-bottom:72px}
+.questions .tete{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:1px solid var(--trait)}
+.questions .tete h2{padding-bottom:26px}
+.questions .tete img{width:132px;height:auto;flex:none;margin:0 -12px -4px 0}
+details{border-bottom:1px solid var(--trait)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:64px;padding:16px 0;font-weight:600;line-height:1.4;color:var(--encre)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--or);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+details p{padding:0 0 22px}
+
+/* Fin */
+.fin{position:relative;isolation:isolate;overflow:hidden;display:flex;min-height:620px;padding:64px 0 40px}
+.fin>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(24,16,12,.55),rgba(24,16,12,.56) 45%,rgba(24,16,12,.86))}
+.fin .large{width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+.fin blockquote{font:500 clamp(38px,11vw,72px)/1.08 var(--serif);letter-spacing:-.015em;color:#fff;text-wrap:balance;text-shadow:0 1px 26px rgba(10,6,2,.45)}
+.fin cite{display:block;margin-top:16px;font:500 16px/1.4 var(--sys);letter-spacing:0}
+.fin h2{font-size:29px}
+.fin p{margin:8px 0 20px;color:#fff}
+footer{background:var(--encre);font-size:15px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+footer .large{display:flex;flex-wrap:wrap;gap:0 26px;padding-top:14px;padding-bottom:14px}
+footer a{display:flex;align-items:center;min-height:48px;color:#F3EADA}
+
+/* Téléchargement toujours sous le pouce */
+.barre{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:var(--fond);border-top:1px solid var(--trait)}
+.barre .boutons{flex-wrap:nowrap;gap:8px}
+.barre a{flex:1 1 0;min-height:51px;padding:6px 4px;font-size:clamp(13px,3.700vw,16px);white-space:nowrap}
+.barre{transition:transform .3s}.barre.cachee{transform:translateY(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.ios .barre [data-store=google_play],.android .barre [data-store=app_store]{display:none}
+.ios .barre a,.android .barre a{font-size:17px}
+
+@media(max-width:759px){.fin .boutons a{flex:1 1 100%}}
+@media(max-height:600px) and (max-width:759px){.vivant{margin-top:16px}.marque{padding:10px 0}}
+@media(min-width:760px){
+:root{--marge:40px}
+body{font-size:18px}
+footer{padding-bottom:0}
+.barre{display:none}
+.ouverture{height:auto;min-height:0;max-height:none}
+.fonds img{object-position:50% 12%}
+.fonds::after{background:linear-gradient(90deg,rgba(24,16,8,.72),rgba(24,16,8,.62) 48%,rgba(24,16,8,.2))}
+.scene-hero{display:grid;grid-template-columns:1.250fr 1fr;grid-template-rows:auto 1fr auto auto auto 1fr;column-gap:56px;height:min(100vh,860px);min-height:660px;text-align:left;justify-items:start}
+.marque{grid-column:1;padding:28px 0;font-size:22px}
+h1{grid-column:1;grid-row:3;font-size:clamp(40px,5vw,64px);line-height:1.080}
+.ouverture .boutons{display:flex;grid-column:1;grid-row:5;margin-top:34px}
+.vivant{grid-column:2;grid-row:1/7;justify-self:center;width:340px;margin-top:70px}
+.surandroid{display:none!important}
+.heures{left:auto;right:max(var(--marge),calc(50vw - 520px));width:400px;padding-bottom:18px;background:none}
+.ouverture::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,rgba(18,11,5,.9))}
+.intro{display:grid;grid-template-columns:1fr 1.250fr;column-gap:72px;padding-top:110px;padding-bottom:110px}
+.intro h2{font-size:32px;padding-top:16px}.intro .grand{margin-top:0}
+.sujets,.pose,.questions{padding-top:110px}
+.carte{flex-basis:400px;height:600px;padding:30px}
+.sujets .suite{padding-bottom:100px}
+.piste{padding-left:max(0px,calc((100% - 1120px)/2 + 40px));scroll-padding-left:max(0px,calc((100% - 1120px)/2 + 40px))}
+.themes{font-size:27px;max-width:34em}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.dedans{padding-top:90px}
+.dedans .coupe,.pose .coupe{height:600px}
+.carnet{grid-template-columns:190px minmax(0,34em);gap:36px;justify-content:center}
+.carnet img{width:200px;margin:0;grid-row:1/3}.carnet .phrase{font-size:30px;align-self:end}.carnet .notif{grid-column:2;align-self:start}
+.pose .coupe{order:-1}
+.etoiles{grid-column:1;grid-row:4;margin-top:22px;font-size:18px}.et{font-size:21px}
+.avis{padding-top:110px;padding-bottom:110px}
+.avis .lot{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}.avis .un{grid-column:1/-1;font-size:54px;max-width:19em;border-bottom:0}
+.avis blockquote:not(.un){border-top:1px solid var(--trait);border-bottom:0}
+.pose .texte{padding-bottom:90px}
+.questions{max-width:860px;padding-bottom:110px}
+.questions .tete img{width:170px}
+.fin{min-height:760px;padding:100px 0 64px}
+.fin>img{object-position:50% 42%}
+.fin blockquote{max-width:11em}
+.fin h2{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>(function(d,u){d.className='js'+(/iPhone|iPod/.test(u)?' ios':/Android/.test(u)?' android':'')})(document.documentElement,navigator.userAgent)</script>
+</head>
+<body>
+<main>
+<div class="ouverture nuit">
+<div class="fonds"><img src="fond-aube.webp" class="on" alt="" width="900" height="1667"><img data-src="fond-montagne.webp" alt="" width="900" height="1667"><img data-src="fond-coucher.webp" alt="" width="900" height="1667"><img data-src="fond-etoiles.webp" alt="" width="900" height="1667"></div>
+<div class="scene-hero large">
+<div class="marque"><img src="logo.webp" alt="" width="34" height="34">Parenthèse</div>
+<h1>Des citations et affirmations, directement sur ton écran verrouillé</h1>
+<p class="etoiles"><span class="et" aria-hidden="true">★★★★★</span><span><b>4,7 sur 5</b> sur l’App Store</span></p>
+<div class="boutons">
+<a href="https://apps.apple.com/fr/app/id6761851376" data-store="app_store">Télécharger sur iPhone</a>
+<a href="https://play.google.com/store/apps/details?id=com.parenthese.app" data-store="google_play">Télécharger sur Android</a>
+</div>
+<div class="tel vivant"><div class="ecran" role="group" aria-label="Exemple d’écran verrouillé d’iPhone avec le widget Parenthèse">
+<img src="fond-aube.webp" class="on" alt="" width="900" height="1667"><img data-src="fond-montagne.webp" alt="" width="900" height="1667"><img data-src="fond-coucher.webp" alt="" width="900" height="1667"><img data-src="fond-etoiles.webp" alt="" width="900" height="1667">
+<span class="ilot"></span><span class="reseau"><svg viewBox="0 0 66 14" aria-hidden="true" fill="currentColor"><rect y="8" width="3" height="5" rx="1"/><rect x="4.6" y="5.6" width="3" height="7.4" rx="1"/><rect x="9.2" y="3" width="3" height="10" rx="1"/><rect x="13.8" y=".6" width="3" height="12.4" rx="1"/><path d="M29.500 3.200c2.300 0 4.400.9 6 2.400l1.200-1.300A10.400 10.400 0 0 0 29.500 1.300c-2.800 0-5.300 1.100-7.200 3l1.200 1.300a8.600 8.600 0 0 1 6-2.400zm0 4c1.200 0 2.300.5 3.200 1.300l1.200-1.300a6.400 6.400 0 0 0-8.800 0l1.200 1.300c.9-.8 2-1.300 3.200-1.300zm0 3.300L27.700 11.300l1.800 1.900 1.800-1.900z"/><rect x="42.700" y="1.700" width="19" height="10.600" rx="3.200" fill="none" stroke="currentColor" opacity=".5"/><rect x="44.300" y="3.300" width="13" height="7.400" rx="1.900"/><path d="M63 5.200v3.600c.8-.3 1.300-1 1.300-1.800S63.800 5.500 63 5.200z" opacity=".5"/></svg></span>
+<div class="moment on"><div class="jour">Lundi 28 décembre</div><div class="heure">7:00</div><span class="cit">Aujourd’hui est le premier jour du reste de ta vie.</span><span class="aut">— Anonyme</span></div>
+<div class="moment"><div class="jour">Lundi 28 décembre</div><div class="heure">12:30</div><span class="cit">Cela semble toujours impossible, jusqu’à ce qu’on le fasse.</span><span class="aut">— Nelson Mandela</span></div>
+<div class="moment"><div class="jour">Lundi 28 décembre</div><div class="heure">18:45</div><span class="cit">La blessure est l’endroit par où la lumière entre en toi.</span><span class="aut">— Rumi</span></div>
+<div class="moment"><div class="jour">Lundi 28 décembre</div><div class="heure">23:00</div><span class="cit">Les étoiles ne brillent que dans l’obscurité.</span><span class="aut">— Anonyme</span></div>
+</div></div>
+</div>
+<div class="heures" role="group" aria-label="Voir la citation à une autre heure"><button type="button" aria-pressed="true"><span>Matin</span></button><button type="button" aria-pressed="false"><span>Midi</span></button><button type="button" aria-pressed="false"><span>Soir</span></button><button type="button" aria-pressed="false"><span>Nuit</span></button></div>
+<p class="surandroid">Sur Android, le widget va sur l’écran d’accueil.</p>
+</div>
+
+<section class="intro large">
+<h2>Ce que fait l’application</h2>
+<div>
+<p class="grand">Tu regardes l’heure, ta citation est là.</p>
+<p>Tu choisis les sujets qui comptent pour toi, et Parenthèse te montre des citations qui vont avec. Il y en a des milliers, en français : des affirmations positives, des citations de motivation, et des auteurs comme Marc Aurèle, Sénèque, Épictète, Nietzsche, Rumi ou Confucius.</p>
+<p>Sur iPhone, un widget affiche ta citation sur l’écran verrouillé et sur l’écran d’accueil. Sur Android, le widget se place sur l’écran d’accueil.</p>
+</div>
+</section>
+
+<section class="sujets nuit">
+<div class="tete large">
+<h2>Une citation pour ce que tu traverses</h2>
+<p>Une rupture, un examen, une période de stress ou juste l’envie d’avancer : tu suis un ou plusieurs sujets, et tu changes quand tu veux.</p>
+</div>
+<div class="piste" tabindex="0" role="region" aria-label="Citations par sujet, à faire défiler">
+<article class="carte"><img src="fond-cosmos.webp" loading="lazy" alt="" width="800" height="1481"><h3>Motivation</h3><blockquote>Fais de ta vie un rêve, et d’un rêve une réalité.<cite>Antoine de Saint-Exupéry</cite></blockquote></article>
+<article class="carte"><img src="fond-nuages.webp" loading="lazy" alt="" width="800" height="1481"><h3>Confiance en soi</h3><blockquote>Mon potentiel est plus grand que mes peurs.<cite>Affirmation, Parenthèse</cite></blockquote></article>
+<article class="carte"><img src="fond-foret.webp" loading="lazy" alt="" width="800" height="1481"><h3>Stress et anxiété</h3><blockquote>Le calme est un muscle que j’entraîne.<cite>Affirmation, Parenthèse</cite></blockquote></article>
+<article class="carte"><img src="fond-roses.webp" loading="lazy" alt="" width="800" height="1481"><h3>Guérir d’une peine de cœur</h3><blockquote>Je me reconstruis, pièce par pièce.<cite>Affirmation, Parenthèse</cite></blockquote></article>
+<article class="carte"><img src="fond-fleurs.webp" loading="lazy" alt="" width="800" height="1481"><h3>Pratiquer la gratitude</h3><blockquote>Je vois la beauté dans l’ordinaire.<cite>Affirmation, Parenthèse</cite></blockquote></article>
+<article class="carte"><img src="fond-ocean.webp" loading="lazy" alt="" width="800" height="1481"><h3>Les philosophes</h3><blockquote>Il n’est de vent favorable que pour celui qui sait où il va.<cite>Sénèque</cite></blockquote></article>
+</div>
+<div class="suite large">
+<div class="fleches"><button type="button" aria-label="Citation précédente" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Citation suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<ul class="themes"><li>Motivation</li><li>Confiance en soi</li><li>S’aimer soi-même</li><li>Pensée positive</li><li>Stress et anxiété</li><li>Attirer l’amour</li><li>Guérir d’une peine de cœur</li><li>Pratiquer la gratitude</li><li>Coups durs</li><li>Réussir sa carrière</li><li>Études &amp; Pression</li><li>Développement personnel</li></ul>
+</div>
+</section>
+
+<section class="dedans">
+<div class="deux large">
+<div class="texte">
+<h2>Ton application, à ton image</h2>
+<p>Un ciel étoilé, une montagne, un champ de fleurs ou une photo de ta galerie : choisis le fond sur lequel tu lis tes citations dans l’application.</p>
+</div>
+<div class="coupe"><div class="tel"><div class="ecran"><img src="app-fonds.webp" loading="lazy" width="700" height="1330" alt="Choix du fond dans Parenthèse : étoiles, cosmos, coucher de soleil, montagne, fleurs ou photo de la galerie"></div></div></div>
+</div>
+<div class="dedans-bas"><div class="carnet large">
+<img src="parenti-cahier.webp" loading="lazy" width="360" height="360" alt="Parenti, la petite loutre de Parenthèse, écrit dans son cahier">
+<div><p class="phrase">Garde celles que tu aimes dans tes favoris, et écris les tiennes.</p>
+</div><p class="notif">Tu peux aussi recevoir de 1 à 10 citations par jour en notification, entre les heures que tu choisis.</p>
+</div></div>
+</section>
+
+<section class="avis large">
+<h2>Ce qu’on en dit sur l’App Store</h2>
+<div class="lot">
+<blockquote class="un">« J’étais dans une période difficile […] et les citations m’ont permis d’aller mieux, merci beaucoup »<cite>Laura.680</cite></blockquote>
+<blockquote>« Merci pour ces belles citations qui invitent à la réflexion. Chaque jour, on attend la suivante avec impatience ! »<cite>Ricolinho</cite></blockquote>
+<blockquote>« Recevoir une citation motivante chaque jour est un vrai boost pour bien commencer la journée. »<cite>Aline-01</cite></blockquote>
+<blockquote>« Bonne application pour faire du développement personnel quotidien sans y penser »<cite>Ramzibnk</cite></blockquote>
+</div>
+<p class="source">4,7 sur 5, 225 notes. Extraits d’avis publiés sur l’App Store en 2026.</p>
+</section>
+
+<section class="pose">
+<div class="deux large">
+<div class="texte">
+<h2>Mettre une citation sur l’écran verrouillé de l’iPhone</h2>
+<ol>
+<li>Installe Parenthèse et ouvre-la une première fois.</li>
+<li>Sur l’écran verrouillé, appuie longtemps, puis touche « Personnaliser ».</li>
+<li>Choisis « Écran verrouillé », puis touche la zone sous l’heure.</li>
+<li>Cherche Parenthèse dans la liste et ajoute le widget.</li>
+<li>Touche « OK ». Ta citation apparaît sous l’heure.</li>
+</ol>
+</div>
+<div class="coupe"><div class="tel"><div class="ecran"><img src="app-verrouille.webp" loading="lazy" width="700" height="1330" alt="Écran verrouillé d’un iPhone avec une citation de Nelson Mandela affichée sous l’heure par le widget Parenthèse"></div></div></div>
+</div>
+</section>
+
+<section class="questions large">
+<div class="tete"><h2>Questions fréquentes</h2><img src="parenti-reflechit.webp" loading="lazy" width="360" height="360" alt=""></div>
+<details open><summary>Quelle application affiche une citation sur l’écran verrouillé de l’iPhone ?</summary><p>Parenthèse - Citations du jour affiche une citation en français sur l’écran verrouillé de l’iPhone, grâce à un widget placé sous l’heure. La citation change au fil de la journée et suit les thèmes choisis.</p></details>
+<details><summary>Existe-t-il une application d’affirmations positives en français ?</summary><p>Oui. Parenthèse propose des affirmations positives en français, et aussi des citations d’auteurs comme Marc Aurèle, Sénèque ou Nietzsche.</p></details>
+<details><summary>L’application existe-t-elle sur Android ?</summary><p>Oui, sur le Google Play Store. Sur Android, le widget se place sur l’écran d’accueil, et les citations arrivent aussi en notification.</p></details>
+<details><summary>Combien de citations peut-on recevoir par jour ?</summary><p>De 1 à 10 par jour, entre l’heure de début et l’heure de fin choisies dans l’application.</p></details>
+</section>
+
+<section class="fin nuit">
+<img src="fond-sommets.webp" loading="lazy" alt="" width="900" height="1667">
+<div class="large">
+<blockquote>Chaque jour, je m’offre une vraie parenthèse.<cite>Affirmation, Parenthèse</cite></blockquote>
+<div>
+<h2>Prends ta parenthèse</h2>
+<p>Installe l’application et choisis ta première citation.</p>
+<div class="boutons">
+<a href="https://apps.apple.com/fr/app/id6761851376" data-store="app_store">Télécharger sur iPhone</a>
+<a href="https://play.google.com/store/apps/details?id=com.parenthese.app" data-store="google_play">Télécharger sur Android</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="nuit"><div class="large"><a href="https://parenthese-app.github.io/confidentialite.html">Confidentialité</a><a href="https://parenthese-app.github.io/conditions.html">Conditions de vente</a></div></footer>
+<nav class="barre" aria-label="Télécharger l’application"><div class="boutons">
+<a href="https://apps.apple.com/fr/app/id6761851376" data-store="app_store">Télécharger sur iPhone</a>
+<a href="https://play.google.com/store/apps/details?id=com.parenthese.app" data-store="google_play">Télécharger sur Android</a>
+</div></nav>
+<script>
+(function(){
+var q=function(s){return [].slice.call(document.querySelectorAll(s))},calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// La journée : matin, midi, soir, nuit. Toucher un moment arrête le défilement automatique.
+var hero=document.querySelector('.ouverture'),fonds=q('.fonds img'),ecrans=q('.vivant .ecran>img'),moments=q('.moment'),b=q('.heures button'),i=0,t,vu=true;
+var j=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+q('.jour').forEach(function(e){e.textContent=j.charAt(0).toUpperCase()+j.slice(1)});
+function charge(n){[fonds[n],ecrans[n]].forEach(function(m){if(m.dataset.src){m.src=m.dataset.src;m.removeAttribute('data-src')}});return fonds[n].decode?fonds[n].decode().catch(function(){}):Promise.resolve()}
+function va(n){i=n;charge(n).then(function(){if(i!==n)return;[fonds,ecrans,moments].forEach(function(l){l.forEach(function(e,k){e.classList.toggle('on',k===n)})});b.forEach(function(e,k){e.setAttribute('aria-pressed',k===n)});if(t)charge((n+1)%4)})}
+b.forEach(function(e,k){e.addEventListener('click',function(){clearInterval(t);t=0;va(k)})});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vu=e[0].isIntersecting}).observe(hero);
+if(!calme)addEventListener('load',function(){charge(1);t=setInterval(function(){if(vu&&!document.hidden)va((i+1)%4)},2200)});
+// La barre du bas s'efface quand les boutons de fin sont à l'écran.
+var barre=document.querySelector('.barre');
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){barre.classList.toggle('cachee',e[0].isIntersecting)},{threshold:.9}).observe(document.querySelector('.fin .boutons'));
+// Citations par sujet : flèches.
+var p=document.querySelector('.piste'),f=q('.fleches button');
+function pas(d){p.scrollBy({left:d*p.querySelector('.carte').offsetWidth,behavior:calme?'auto':'smooth'})}
+f[0].onclick=function(){pas(-1)};f[1].onclick=function(){pas(1)};
+// Mouvement au défilement : la phrase s'allume mot à mot, les blocs montent, les photos glissent.
+if(!calme&&'IntersectionObserver' in window){
+document.documentElement.classList.add('anime');
+var g=document.querySelector('.grand'),cartes=q('.carte'),tels=q('.coupe .tel'),fin=document.querySelector('.fin'),att=0;
+g.innerHTML=g.textContent.split(' ').map(function(m){return '<span class="mot">'+m+'</span>'}).join(' ');
+var mots=q('.mot'),lim=function(x){return x<0?0:x>1?1:x};
+var maj=function(){att=0;var H=innerHeight,a=g.getBoundingClientRect(),k=lim((H*.86-a.top)/(H*.46))*(mots.length+1);
+mots.forEach(function(e,n){e.style.setProperty('--o',(.16+.84*lim(k-n)).toFixed(3))});
+tels.forEach(function(e){var b=e.parentNode.getBoundingClientRect();if(b.top<H&&b.bottom>0)e.style.setProperty('--y',(90*(1-lim((H-b.top)/(H*.75)))).toFixed(1)+'px')});
+var c=fin.getBoundingClientRect();if(c.top<H)fin.style.setProperty('--s',(1.16-.16*lim((H-c.top)/c.height)).toFixed(4));
+cartes.forEach(function(e){var b=e.getBoundingClientRect();if(b.right>0&&b.left<innerWidth)e.style.setProperty('--z',(-b.left/innerWidth*b.width*.1).toFixed(1)+'px')})};
+var dem=function(){if(!att)att=requestAnimationFrame(maj)};
+addEventListener('scroll',dem,{passive:true});addEventListener('resize',dem);p.addEventListener('scroll',dem,{passive:true});maj();
+var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+q('.intro p:not(.grand),.sujets .tete>*,.dedans .texte>*,.carnet>*,.avis h2,.avis blockquote,.pose h2,.pose li,.questions .tete>*,.questions details,.fin blockquote,.fin .large>div').forEach(function(e){e.classList.add('leve');o.observe(e)});
+}
+p.addEventListener('scroll',function(){f[0].disabled=p.scrollLeft<8;f[1].disabled=p.scrollLeft>p.scrollWidth-p.clientWidth-8},{passive:true});
+})();
+</script>
+<script>
+// Mesure anonyme, comme sur la page de téléchargement : ouverture + clic vers la boutique.
+(function(){var id='anon_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
+function ph(e,p){if(location.hostname==='localhost')return;try{p.distinct_id=id;p.page='citations-ecran-verrouille';p.referrer=document.referrer||'(direct)';p.utm_source=new URLSearchParams(location.search).get('utm_source')||'';navigator.sendBeacon('https://eu.i.posthog.com/e/',JSON.stringify({api_key:'phc_oFhqo2zQ2qcbTMP3WA6gXR9EDRySAu2arrmxLfCzdnKr',event:e,properties:p}))}catch(_){}}
+ph('seo_page_opened',{});
+document.querySelectorAll('[data-store]').forEach(function(a){a.addEventListener('click',function(){ph('store_button_clicked',{store:a.dataset.store})})})})();
+</script>
+</body>
+</html>

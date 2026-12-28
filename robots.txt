@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://parenthese-app.github.io/sitemap.xml
